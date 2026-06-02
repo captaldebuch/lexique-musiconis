@@ -1,10 +1,13 @@
 # Musiconis Lexicon: Roadmap to a Knowledge Graph
 
-## Current Status: Prototype Phase Complete ✅
+## Current Status: Prototype Published ✅
 *   **Data Integrity:** Deep cleaning and analysis of the 1,468-entry CSV performed.
 *   **Semantic Prototyping:** Successful modeling of polysemous terms (e.g., *actor*) using OntoLex-Lemon.
-*   **Interactive Visualization:** React + D3.js prototype delivered, featuring faceted search and semantic network views.
-*   **LOD Readiness:** SPARQL query templates and RDF samples prepared.
+*   **Visual Identity:** Prototype styled to match Musiconis & SCAI institutional standards (IREMUS-aligned palette).
+*   **Partnership:** Full integration of **SCAI (Sorbonne Cluster for Artificial Intelligence)** branding.
+*   **Open Access:** Project published and hosted on GitHub with a live interactive prototype.
+    *   [Repository](https://github.com/captaldebuch/lexique-musiconis)
+    *   [Live Demo](https://captaldebuch.github.io/lexique-musiconis/prototype/)
 
 ## Phase 1: Data Structuring & LOD Enrichment (Months 1-3)
 *   **Full RDF Transformation:** Convert the entire CSV dataset into RDF using the **OntoLex-Lemon** model.
@@ -33,4 +36,4 @@
 *   **Long-term Archiving:** Deposit periodic snapshots to Zenodo and CINES.
 
 ---
-*Created on: June 1, 2026*
+*Updated on: June 2, 2026*
