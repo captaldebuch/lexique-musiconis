@@ -1,0 +1,8 @@
+organum : mettre En note le renvoi à une fiche musiconis pour montrer l’instrument
+
+Il faut mettre les titres d’ouvrages et les mots en langue étrangère en italiques
+
+
+Un même instrument peut être désigné par plusieurs termes selon le contexte,
+Et la zone géographique. deux noms différents pour un même instrument dans deux villes proches.
+

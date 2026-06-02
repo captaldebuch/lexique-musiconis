@@ -1,0 +1,75 @@
+@prefix : <http://musiconis.huma-num.fr/lexique/id/> .
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix lexinfo: <http://www.lexinfo.net/ontology/2.0/lexinfo#> .
+
+# Lexicon Metadata
+:musiconisLexicon a lime:Lexicon ;
+    rdfs:label "Musiconis Lexicon of Medieval Music Terminology"@en ;
+    lime:language "la", "fro", "pro", "fr" ;
+    dct:creator "Biay, S., Muller, W., Billiet, F., Fresquet, X." ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> .
+
+# --- EXAMPLE 1: POLYSEMY & DIACRONIC STRATA (actor) ---
+
+:actor_la a ontolex:LexicalEntry ;
+    ontolex:canonicalForm :actor_la_form ;
+    ontolex:sense :actor_la_classical_sense, :actor_la_patristic_sense, :actor_la_medieval_sense ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    dct:language "la" .
+
+:actor_la_form a ontolex:Form ;
+    ontolex:writtenRep "actor"@la .
+
+:actor_la_classical_sense a ontolex:LexicalSense ;
+    skos:definition "acteur, celui qui représente, qui joue"@fr ;
+    dct:temporal "Latin classique" ;
+    ontolex:isSenseOf :actor_la ;
+    ontolex:reference :concept_performer .
+
+:actor_la_patristic_sense a ontolex:LexicalSense ;
+    skos:definition "acteur"@fr ;
+    dct:temporal "Latin patristique" ;
+    ontolex:isSenseOf :actor_la ;
+    ontolex:reference :concept_performer .
+
+:actor_la_medieval_sense a ontolex:LexicalSense ;
+    skos:definition "acteur, celui qui représente, qui joue"@fr ;
+    dct:temporal "Latin médiéval" ;
+    ontolex:isSenseOf :actor_la ;
+    ontolex:reference :concept_performer .
+
+# --- EXAMPLE 2: INSTRUMENT ALIGNMENT (vielle) ---
+
+:vielle_fro a ontolex:LexicalEntry ;
+    ontolex:canonicalForm :vielle_fro_form ;
+    ontolex:sense :vielle_fro_sense ;
+    dct:language "fro" .
+
+:vielle_fro_form a ontolex:Form ;
+    ontolex:writtenRep "vielle"@fro .
+
+:vielle_fro_sense a ontolex:LexicalSense ;
+    skos:definition "vielle à archet"@fr ;
+    ontolex:reference :concept_vielle ;
+    # Alignment to external authorities
+    rdfs:seeAlso <http://www.mimo-db.eu/InstrumentsKeywords/2315>, # MIMO
+                 <https://www.wikidata.org/wiki/Q215286> .     # Wikidata
+
+# --- EXAMPLE 3: CONCEPT HUB (SKOS) ---
+
+:concept_performer a skos:Concept ;
+    skos:prefLabel "Performer"@en, "Exécutant"@fr ;
+    skos:narrower :concept_jongleur, :concept_actor .
+
+:concept_vielle a skos:Concept ;
+    skos:prefLabel "Vielle"@en, "Vièle"@fr ;
+    skos:broader :concept_chordophone ;
+    skos:relatedMatch <http://vocab.getty.edu/page/aat/300042125> . # Getty AAT
+
+:concept_chordophone a skos:Concept ;
+    skos:prefLabel "Chordophone"@en, "Cordophone"@fr .
